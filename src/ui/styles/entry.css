@@ -49,6 +49,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-2);
   padding-block: var(--space-1);
   border-bottom: 1px solid var(--color-divider);
@@ -56,13 +57,19 @@
 
 .entry-date-label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
   min-width: 0;
+  flex: 1 1 180px;
   font-size: var(--text-small);
   color: var(--color-text-soft);
   text-align: start;
   overflow-wrap: anywhere;
+}
+
+.entry-date-label svg,
+.entry-error svg {
+  flex-shrink: 0;
 }
 
 .entry-date-value {
@@ -74,6 +81,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-inline-start: auto;
   min-height: var(--tap-min);
   min-width: var(--tap-min);
   padding-inline: var(--space-3);
@@ -150,12 +158,13 @@
 .entry-error {
   margin: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   color: var(--color-error);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .entry-keypad-wrap {

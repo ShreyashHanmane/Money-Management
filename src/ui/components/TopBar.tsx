@@ -22,18 +22,19 @@ export function TopBar({
 }: TopBarProps) {
   const variantClass =
     variant === 'in' ? 'topbar-in' : variant === 'out' ? 'topbar-out' : '';
+  const hasBackButton = Boolean(showBack && onBack);
 
   return (
-    <header className={`topbar ${variantClass}`}>
+    <header className={`topbar ${variantClass} ${hasBackButton ? '' : 'topbar-no-back'}`}>
       <div className="topbar-start">
-        {showBack && onBack && (
+        {hasBackButton && onBack && (
           <button
             type="button"
             className="topbar-icon-btn"
             aria-label={backLabel}
             onClick={onBack}
           >
-            <Icon name="back" />
+            <Icon name="back" className="icon-directional" />
           </button>
         )}
         {leading}

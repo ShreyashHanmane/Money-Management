@@ -5,6 +5,7 @@ import { translate, type Language, type TranslationKey } from '../i18n/t';
 import { formatDisplayDate } from '../ui/screens/homeHelpers';
 
 // A4 portrait at ~150 DPI for crisp Devanagari shaping and compact file size.
+// Canvas coordinates use fixed LTR layout ('left'/'right') for Marathi and English PDFs.
 export const PDF_PAGE_WIDTH = 1240;
 export const PDF_PAGE_HEIGHT = 1754;
 export const PDF_FIRST_PAGE_ROWS = 21;

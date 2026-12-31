@@ -55,9 +55,11 @@
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .summary-amount {
+  margin-inline-start: auto;
   font-size: var(--text-amount);
   font-weight: var(--weight-bold);
   line-height: 1.15;
@@ -182,12 +184,14 @@
 }
 
 .home-day-totals {
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: var(--space-3);
   flex-wrap: wrap;
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
+  text-align: end;
 }
 
 .entry-list {
@@ -298,12 +302,20 @@
 .home-error {
   margin: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   color: var(--color-error);
   text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.home-error svg,
+.help-storage-note svg,
+.sheet-warn svg,
+.sheet-status svg {
+  flex-shrink: 0;
 }
 
 /* Minimal Settings screen (language now; backup/install added in later tasks) */
@@ -351,6 +363,8 @@
   color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -387,7 +401,7 @@
 
 .help-step {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
   padding-block: var(--space-4);
   border-bottom: 1px solid var(--color-divider);
@@ -415,12 +429,14 @@
   font-size: var(--text-section);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 .help-step-body {
   margin: 0;
   font-size: var(--text-small);
   color: var(--color-text-soft);
+  overflow-wrap: anywhere;
 }
 
 .help-storage-note {
@@ -508,12 +524,13 @@
 .sheet-status {
   margin: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .sheet-actions {
@@ -537,12 +554,15 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
   font-size: var(--text-small);
   color: var(--color-text-soft);
+  text-align: start;
 }
 
 .restore-preview-row strong {
+  margin-inline-start: auto;
   color: var(--color-text);
   font-weight: var(--weight-semibold);
   text-align: end;
@@ -596,6 +616,8 @@
   color: var(--color-text);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
