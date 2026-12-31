@@ -6,42 +6,67 @@ An account book written in blue ink, with a brass coin. Clean, big and easy to r
 **Logo:** an open cash drawer with one round coin above it, brass on ink blue.
 **Pictures:** our own simple SVG drawings. Empty state: an open notebook, a pen and coins. Icons: our own simple line icons.
 
-## 2. Colours
-| Name | Value | Use |
+## 2. Colours and semantic tokens
+All screens and components use CSS variables from `src/ui/styles/tokens.css`, not hard-coded colours. Version 1 is **light theme only** (no dark mode in PRD), with flat ink-on-paper surfaces and no decorative gradients.
+
+| Token | Value | Role | Contrast check (WCAG 2.1) |
+|---|---|---|---|
+| `--color-bg` | `#F4F6FB` | page background | base |
+| `--color-surface` | `#FFFFFF` | cards, inputs, sheets | base |
+| `--color-surface-pressed` | `#ECEFF6` | pressed flat rows/keys | 14.74:1 with `--color-text` |
+| `--color-text` | `#171C2B` | primary text | 15.70:1 on bg · 16.97:1 on surface |
+| `--color-text-soft` | `#525B70` | time, helper text, labels | 6.29:1 on bg · 6.80:1 on surface |
+| `--color-divider` | `#D8DEEB` | subtle decorative row lines | decorative only |
+| `--color-border` | `#757E94` | input/button interactive borders | 3.76:1 on bg · 4.06:1 on surface |
+| `--color-brand` | `#1F2A5C` | Ink — top bar, main buttons | 13.60:1 with white · 12.58:1 on bg |
+| `--color-brand-pressed` | `#161E43` | pressed main buttons | 16.14:1 with white |
+| `--color-brand-accent` | `#E3A62F` | Brass — logo coin on Ink | 6.32:1 on Ink |
+| `--color-focus` | `#1F2A5C` | focus ring on light surfaces | 12.58:1 on bg |
+| `--color-focus-on-brand` | `#E3A62F` | focus ring on Ink surfaces | 6.32:1 on Ink |
+| `--color-in` / `--color-success` | `#17703A` | IN button, In totals, success | 6.15:1 with white · 5.69:1 on bg |
+| `--color-in-pressed` | `#11572D` | pressed IN button | 8.66:1 with white |
+| `--color-out` / `--color-error` | `#B3261E` | OUT button, Out totals, errors | 6.54:1 with white · 6.05:1 on bg |
+| `--color-out-pressed` | `#8F1E18` | pressed OUT button | 8.87:1 with white |
+| `--color-warning-bg` | `#E3A62F` | Brass reminder strip | 7.89:1 with `--color-warning-text` |
+| `--color-warning-pressed` | `#CC9323` | pressed reminder strip | 6.28:1 with `--color-warning-text` |
+| `--color-warning-text` | `#171C2B` | text on warning strip (never white) | 7.89:1 on warning bg |
+| `--color-disabled-bg` | `#E2E6EF` | disabled button surface | base |
+| `--color-disabled-text` | `#525B70` | disabled button label | 5.44:1 on disabled bg |
+
+Colour is never the only sign. IN and OUT are also written (`IN`/`OUT`, `जमा`/`खर्च`), amounts show `+` or `−`, and warnings/errors include clear words and an icon.
+
+## 3. Fonts, copy and sizes
+Font: **Mukta** (400, 600, 700), stored locally inside the app, then `sans-serif`.
+
+| Token | Use | Size |
 |---|---|---|
-| Ink | `#1F2A5C` | top bar, main buttons |
-| Brass | `#E3A62F` | logo, reminder strip (with dark text) |
-| In green | `#17703A` | IN button, In totals |
-| Out red | `#B3261E` | OUT button, Out totals |
-| Page | `#F4F6FB` | background |
-| Card | `#FFFFFF` | cards, lists |
-| Text | `#171C2B` | main text |
-| Soft text | `#525B70` | time, labels |
+| `--text-amount` | Balance and typed amount | 32 px bold (`tabular-nums`) |
+| `--text-title` | Screen title | 20 px semi-bold |
+| `--text-section` | Section heading | 16 px semi-bold |
+| `--text-body` | Normal text | 16 px regular |
+| `--text-small` | Small text, time, metadata | 14 px regular |
 
-Colour is never the only sign. IN and OUT are also written, and amounts show `+` or `−`.
+**Short, clear copy:** Headings, buttons, and helper text stay short, specific, and task-focused in both Marathi and English (no marketing filler). Keep essential safety notes (forgotten password warning, backup check reminder, delete confirmation). Let text wrap naturally for long Marathi words and large text sizes without clipping or oversized empty boxes.
 
-## 3. Fonts and sizes
-Font: **Mukta** (400, 600, 700), then `sans-serif`.
-
-| Use | Size |
-|---|---|
-| Balance and typed amount | 32 px bold |
-| Screen title | 20 px semi-bold |
-| Normal text | 16 px |
-| Small text | 14 px |
-
-## 4. Spacing
-- Steps: 4, 8, 12, 16, 24, 32 px. Screen side padding: 16 px.
-- Corners: 12 px for cards, 8 px for buttons and keys.
-- Touch targets: at least 48 px.
-- Bottom buttons stay above the phone's gesture bar.
-- On a wide screen, the app stays in a centre column of 480 px.
+## 4. Spacing, alignment, cards and radii
+- **Spacing tokens:** `--space-1: 4px`, `--space-2: 8px`, `--space-3: 12px`, `--space-4: 16px`, `--space-5: 24px`, `--space-6: 32px`.
+  - Related text (label + value, title + metadata): 4–8 px.
+  - Inside components and list rows: 12–16 px.
+  - Between separate sections: 24–32 px.
+  - Screen side padding: 16 px (`padding-inline: var(--space-4)`).
+- **Radius and shadow tokens:** `--radius-sm: 8px` (buttons, keys, inputs), `--radius-md: 12px` (cards, sheets, dialogs), `--shadow-none: none`, `--shadow-card: 0 1px 3px rgba(23, 28, 43, 0.08)`, `--shadow-sheet: 0 -4px 16px rgba(23, 28, 43, 0.14)`.
+- **Cards vs flat sections:** Avoid unnecessary or nested rounded cards. Use cards only for distinct grouped items (`SummaryCard`, `AmountBox`, restore preview, dialogs, bottom sheets). Entry lists, Settings rows, and Help steps use flat sections with thin `--color-divider` lines and whitespace.
+- **Text alignment (RTL-ready):** Use logical CSS properties (`text-align: start/end`, `margin-inline`, `padding-inline`, `inset-inline`), never hard-coded `left`/`right`.
+  - Leading edge (`start`): top bar title, headings, form labels, row text, help steps.
+  - Trailing edge (`end`): amounts in rows, totals, calculator display (`tabular-nums`).
+  - Centered: only `EmptyState`, short `ConfirmDialog` messages, and standalone logo/splash.
+- **Touch targets and layout:** Every tap target is at least `48×48 px`. Bottom buttons respect `env(safe-area-inset-bottom)` without double-applying insets. Avoid horizontal overflow at `360 px` and large text sizes. On wide screens, keep the app in a centred column of `480 px`.
 
 ## 5. Screens
 
 ### Home
 ```
-[<]  [logo] Galla                 [settings] [?]
+[<]  [logo] Money Diary           [settings] [?]
 [ reminder: take a backup (only when needed)    ]
 +-----------------------------------------------+
 | Total balance                        ₹12,500  |
@@ -86,18 +111,27 @@ Same as Entry, filled with the old values, plus a "Delete" button. Delete opens 
 Filter buttons (Today, Week, Month, Custom), then a table of In, Out and Balance for Cash, Online and Total, then the entry list, then "Download PDF" and "Download CSV".
 
 ### Settings
-Language, last backup date, "Backup Now", "Restore", "Restore safety copy" (only if one exists).
+Language, **"Install app"** (PWA — opens install prompt on Android Chrome, shows short steps on iPhone/other browsers, or shows "Installed" when already installed), last backup date, "Backup Now", "Restore", "Restore safety copy" (only if one exists).
 
 ### Help
 Short steps with small pictures: add, edit, report, backup, install.
 
-## 6. Components
-TopBar, SummaryCard, EntryRow, BigButton, ModeSwitch, AmountBox, Keypad, BottomSheet, ConfirmDialog, Toast, EmptyState, ReminderStrip.
+## 6. Components and UI quality rules
+Shared components: `TopBar`, `SummaryCard`, `EntryRow`, `BigButton`, `ModeSwitch`, `AmountBox`, `Keypad`, `BottomSheet`, `ConfirmDialog`, `Toast`, `EmptyState`, `ReminderStrip`, `Icon`, `Logo`.
+
+- **Icons (`Icon.tsx`):** One original SVG line-icon set (no extra icon library). `24×24` viewBox, `2 px` stroke, rounded caps and joins, `fill="none"` (filled variant only when needed for selected state). Default `24 px`, inline `20 px`. Decorative icons use `aria-hidden="true"`; icon-only buttons carry localized `aria-label` and `48×48 px` tap area.
+- **Logo and illustrations (`Logo.tsx`, `public/`):** Original SVGs with explicit `width`/`height` so layout never jumps, never stretched (`object-fit: contain`).
+  - Logo mark: `1:1` (`32×32 px` in `TopBar`).
+  - `EmptyState` illustration: `4:3` (max `180 px` wide).
+  - Help step illustrations: `4:3` (max `160 px` wide).
+- **Keyboard-aware layouts:** Use `100dvh` (with `100vh` fallback). Apply safe-area insets once. Scroll focused fields into view so `Save` / confirm actions stay reachable above the phone keyboard (never hidden behind a fixed footer). Keep logical focus order, `Escape` to close sheets/dialogs, appropriate `type`/`inputmode` attributes (`inputmode="none"` where the custom keypad owns input). Check note entry, date inputs, and backup password fields on small screens.
+- **Interaction feedback:** Every control shows immediate `:active` (pressed), `:focus-visible` (visible `2 px` outline with `2 px` offset), selected, and `disabled` states. Show real pending states during IndexedDB writes, backup lock/unlock (PBKDF2 600,000 rounds), restore, CSV, and PDF export, and block double taps while pending. Show success toasts only after real completion; never clear user input on failure. Use `120–200 ms` transitions and respect `@media (prefers-reduced-motion: reduce)`. Announce errors with `role="alert"` and status/toasts with `role="status"` / `aria-live="polite"`.
+- **Realistic fixtures and demo data:** Any preview or test fixture data stays separate from user IndexedDB data. Use realistic Marathi and English notes (`दूध विक्री`, `चहा`, `Milk sale`, `Tea`), Indian amounts (`₹500`, `₹1,250.50`, `₹1,23,456.50`), and dates. Test edge cases: 200-char notes, empty notes, negative balances, and `₹99,99,99,999.99`. Always use real `EmptyState`, loading, and error states instead of fake records.
 
 ## 7. Words in both languages
 | Key | English | मराठी |
 |---|---|---|
-| appName | Galla | गल्ला |
+| appName | Money Diary | मनी डायरी |
 | totalBalance | Total balance | एकूण शिल्लक |
 | todayBalance | Today's balance | आजची शिल्लक |
 | cash | Cash | रोख |
@@ -142,5 +176,10 @@ TopBar, SummaryCard, EntryRow, BigButton, ModeSwitch, AmountBox, Keypad, BottomS
 | safetyCopy | Restore safety copy | सुरक्षा प्रत परत आणा |
 | badFile | This is not a valid backup file | ही योग्य बॅकअप फाइल नाही |
 | updateApp | Please update the app | कृपया अ‍ॅप अपडेट करा |
+| installApp | Install app | अ‍ॅप इन्स्टॉल करा |
+| appInstalled | App is installed on this device | हे अ‍ॅप या फोनवर इन्स्टॉल आहे |
+| installIosHint | On iPhone: tap Share, then Add to Home Screen | iPhone वर: शेअर दाबा, नंतर Add to Home Screen निवडा |
+| installMenuHint | Open browser menu and tap Install app | ब्राउझर मेनू उघडा आणि Install app निवडा |
+| localStorageNote | Data stays on this phone. Use Backup to move to another device. | डेटा याच फोनवर राहतो. दुसऱ्या फोनवर नेण्यासाठी बॅकअप घ्या. |
 
 More keys are added while building, always in both languages.

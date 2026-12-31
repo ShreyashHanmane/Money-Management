@@ -1,0 +1,66 @@
+:root {
+  /* Semantic colour tokens (light theme only in v1) */
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-pressed: #eceff6;
+  --color-text: #171c2b;
+  --color-text-soft: #525b70;
+  --color-divider: #d8deeb;
+  --color-border: #757e94;
+
+  --color-brand: #1f2a5c;
+  --color-brand-pressed: #161e43;
+  --color-brand-accent: #e3a62f;
+  --color-on-brand: #ffffff;
+
+  --color-focus: #1f2a5c;
+  --color-focus-on-brand: #e3a62f;
+
+  --color-in: #17703a;
+  --color-success: #17703a;
+  --color-in-pressed: #11572d;
+  --color-on-in: #ffffff;
+
+  --color-out: #b3261e;
+  --color-error: #b3261e;
+  --color-out-pressed: #8f1e18;
+  --color-on-out: #ffffff;
+
+  --color-warning-bg: #e3a62f;
+  --color-warning-pressed: #cc9323;
+  --color-warning-text: #171c2b;
+
+  --color-disabled-bg: #e2e6ef;
+  --color-disabled-text: #525b70;
+
+  /* Typography */
+  --font-sans: 'Mukta', sans-serif;
+  --text-amount: 2rem;
+  --text-title: 1.25rem;
+  --text-section: 1rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing scale (4, 8, 12, 16, 24, 32 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radii and shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --shadow-none: none;
+  --shadow-card: 0 1px 3px rgba(23, 28, 43, 0.08);
+  --shadow-sheet: 0 -4px 16px rgba(23, 28, 43, 0.14);
+
+  /* Layout and motion */
+  --app-max-width: 480px;
+  --tap-min: 48px;
+  --duration-fast: 150ms;
+}

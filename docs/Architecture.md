@@ -18,7 +18,7 @@ No server. No analytics. No user data leaves the phone unless the user shares a 
 
 ## 2. Folders
 ```
-galla/
+money-diary/
   public/            icons, illustrations
   src/
     core/            pure logic, no React
@@ -81,14 +81,14 @@ IndexedDB -> live query -> totals in money.ts -> screen
 The screen uses a live query, so balances update at once after add, edit, delete or restore.
 
 ## 5. Backup file
-Name: `galla-backup-2026-12-31-1930.txt`
+Name: `money-diary-backup-2026-12-31-1930.txt`
 
 The text inside is JSON. We use `.txt` because Chrome on Android does not allow sharing `.json` files from a web app.
 
 Without password:
 ```json
 {
-  "app": "galla",
+  "app": "money-diary",
   "formatVersion": 1,
   "createdAt": "2026-12-31T19:30:00+05:30",
   "encrypted": false,
@@ -124,6 +124,8 @@ A file with a newer `formatVersion` than the app is refused with "Please update 
 
 ## 7. Offline and storage
 - The service worker saves all app files, fonts and pictures on first load.
+- **Install button in Settings:** Captures the browser's `beforeinstallprompt` event so users can tap "Install app" inside Settings (Android Chrome shows the native install popup). When already installed (`display-mode: standalone`), show "Already installed". On iPhone Safari (or browsers without the install prompt), show short manual steps (*Share → Add to Home Screen* or browser menu *Install app*). This installs a PWA, not an `.apk` file.
+- **Same data and mobile storage:** Installed app runs offline and stores entries in the phone's local IndexedDB. On Android Chrome, it uses the same site storage as Chrome on that phone. Because there is no server or login, data does **not** sync between a PC and a phone automatically — use Backup and Restore to move data between devices. (Note: iOS Safari may isolate home-screen app storage from the browser tab.)
 - The app asks `navigator.storage.persist()`. The browser may refuse. Then backup is even more important.
 - Clearing browser site data deletes the cashbook.
 

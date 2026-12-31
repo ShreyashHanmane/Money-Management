@@ -1,6 +1,6 @@
-# PRD: Galla (गल्ला), a simple cashbook
+# PRD: Money Diary (मनी डायरी), a simple cashbook
 
-"Galla" means the cash box of a shop. It is a working name. Search the Play Store and the web before a public launch.
+"Money Diary" is a working name (changed from "Galla"). Search the Play Store and the web before a public launch.
 
 ## 1. Problem
 Small shop owners, families and students get and spend money many times a day, in cash and online. Paper notes get lost, adding up takes time, and it is hard to know how much is left.
@@ -56,7 +56,8 @@ They use a phone, may have weak internet, and may like Marathi more than English
 ### General
 - Marathi (default) and English.
 - Currency ₹.
-- Can be installed on the phone.
+- Can be installed on the phone from an **"Install app" button in Settings** (PWA).
+- Runs offline using the phone's own local storage (IndexedDB). No account/login needed. To move data to another device (PC to phone or new phone), use Backup and Restore.
 
 ## 5. User stories
 | No. | As a user, I want to... | So that... |
