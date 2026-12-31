@@ -1,5 +1,17 @@
 /* Shared UI components */
 
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
 .topbar {
   display: flex;
   align-items: center;
@@ -7,7 +19,7 @@
   gap: var(--space-2);
   min-height: 56px;
   padding-inline: var(--space-2) var(--space-3);
-  padding-block: var(--space-2);
+  padding-block: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-2);
   color: var(--color-on-brand);
   background-color: var(--color-brand);
 }
@@ -70,7 +82,7 @@
 }
 
 .topbar-icon-btn:active {
-  background-color: rgba(0, 0, 0, 0.18);
+  background-color: var(--color-topbar-pressed);
 }
 
 .topbar-icon-btn:focus-visible {
@@ -162,6 +174,8 @@
   color: var(--color-text);
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) ease,
@@ -221,7 +235,7 @@
 }
 
 .keypad-key-clear {
-  color: var(--color-out);
+  color: var(--color-text);
   background-color: var(--color-surface-pressed);
 }
 
@@ -290,7 +304,7 @@
 .dialog-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(9, 9, 11, 0.52);
+  background-color: var(--color-backdrop);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -304,7 +318,7 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sheet);
+  box-shadow: var(--shadow-overlay);
   padding: var(--space-5) var(--space-4) var(--space-4);
   display: flex;
   flex-direction: column;
@@ -317,12 +331,14 @@
   font-size: var(--text-title);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 .dialog-message {
   margin: 0;
   font-size: var(--text-body);
   color: var(--color-text-soft);
+  overflow-wrap: anywhere;
 }
 
 .dialog-actions {
@@ -342,6 +358,8 @@
   border-radius: var(--radius-sm);
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -357,13 +375,13 @@
 }
 
 .dialog-btn-danger {
-  background-color: var(--color-out);
-  color: var(--color-on-out);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
   border: 0;
 }
 
 .dialog-btn-danger:active {
-  background-color: var(--color-out-pressed);
+  background-color: var(--color-brand-pressed);
 }
 
 .dialog-btn-brand {
@@ -420,7 +438,7 @@
 .sheet-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(9, 9, 11, 0.52);
+  background-color: var(--color-backdrop);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -431,7 +449,7 @@
   width: 100%;
   max-width: var(--app-max-width);
   max-height: 90vh;
-  max-height: 90dvh;
+  max-height: calc(90dvh - env(safe-area-inset-top));
   background-color: var(--color-surface);
   color: var(--color-text);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -472,14 +490,23 @@
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .sheet-close-btn:active {
   background-color: var(--color-surface-pressed);
 }
 
+.sheet-close-btn:disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
 .sheet-body {
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -492,7 +519,7 @@
 .update-banner {
   position: fixed;
   inset-inline: var(--space-3);
-  top: var(--space-3);
+  top: calc(var(--space-3) + env(safe-area-inset-top));
   max-width: calc(var(--app-max-width) - 2 * var(--space-3));
   margin-inline: auto;
   padding: var(--space-3) var(--space-4);
@@ -500,7 +527,7 @@
   background-color: var(--color-brand);
   color: var(--color-on-brand);
   border: 2px solid var(--color-brand-accent);
-  box-shadow: var(--shadow-sheet);
+  box-shadow: var(--shadow-overlay);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -512,6 +539,7 @@
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .update-banner-actions {
@@ -526,6 +554,8 @@
   border-radius: var(--radius-sm);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }

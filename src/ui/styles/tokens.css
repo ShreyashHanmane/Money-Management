@@ -16,15 +16,15 @@
   --color-focus: #18181b;
   --color-focus-on-brand: #ffffff;
 
-  /* IN = deep charcoal (+); OUT = graphite grey (−). Always paired with text and +/− signs. */
-  --color-in: #18181b;
-  --color-success: #18181b;
-  --color-in-pressed: #09090b;
+  /* Only IN (emerald green) and OUT (crimson red) use colour; everything else is grey/black/white. */
+  --color-in: #0f7652;
+  --color-success: #0f7652;
+  --color-in-pressed: #0b5c40;
   --color-on-in: #ffffff;
 
-  --color-out: #52525b;
+  --color-out: #b91c1c;
   --color-error: #27272a;
-  --color-out-pressed: #3f3f46;
+  --color-out-pressed: #991b1b;
   --color-on-out: #ffffff;
 
   --color-warning-bg: #e4e4e7;
@@ -33,6 +33,8 @@
 
   --color-disabled-bg: #e4e4e7;
   --color-disabled-text: #52525b;
+  --color-topbar-pressed: rgba(255, 255, 255, 0.16);
+  --color-backdrop: rgba(9, 9, 11, 0.52);
 
   /* Typography */
   --font-sans: 'Mukta', sans-serif;
@@ -59,6 +61,7 @@
   --shadow-none: none;
   --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.06);
   --shadow-sheet: 0 -4px 16px rgba(9, 9, 11, 0.14);
+  --shadow-overlay: 0 6px 20px rgba(9, 9, 11, 0.16);
 
   /* Layout and motion */
   --app-max-width: 480px;

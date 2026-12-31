@@ -27,17 +27,48 @@ const COL = {
   amountRight: PDF_PAGE_WIDTH - MARGIN_X,
 } as const;
 
-const COLORS = {
+const FALLBACK_COLORS = {
   ink: '#18181B',
   brass: '#D4D4D8',
-  inGreen: '#09090B',
-  outRed: '#52525B',
+  inGreen: '#0F7652',
+  outRed: '#B91C1C',
   text: '#09090B',
   soft: '#52525B',
   divider: '#E4E4E7',
   surfaceAlt: '#F4F4F5',
   white: '#FFFFFF',
 } as const;
+
+interface PdfPalette {
+  ink: string;
+  brass: string;
+  inGreen: string;
+  outRed: string;
+  text: string;
+  soft: string;
+  divider: string;
+  surfaceAlt: string;
+  white: string;
+}
+
+function readPdfPalette(): PdfPalette {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return FALLBACK_COLORS;
+  }
+  const styles = window.getComputedStyle(document.documentElement);
+  const pick = (token: string, fallback: string) => styles.getPropertyValue(token).trim() || fallback;
+  return {
+    ink: pick('--color-brand', FALLBACK_COLORS.ink),
+    brass: pick('--color-brand-accent', FALLBACK_COLORS.brass),
+    inGreen: pick('--color-in', FALLBACK_COLORS.inGreen),
+    outRed: pick('--color-out', FALLBACK_COLORS.outRed),
+    text: pick('--color-text', FALLBACK_COLORS.text),
+    soft: pick('--color-text-soft', FALLBACK_COLORS.soft),
+    divider: pick('--color-divider', FALLBACK_COLORS.divider),
+    surfaceAlt: pick('--color-bg', FALLBACK_COLORS.surfaceAlt),
+    white: pick('--color-surface', FALLBACK_COLORS.white),
+  };
+}
 
 export function buildReportPdfFileName(range: DayRange): string {
   if (range.startKey === range.endKey) {
@@ -136,12 +167,13 @@ function drawSummaryBox(
   ctx: CanvasRenderingContext2D,
   y: number,
   totals: MoneyTotals,
+  colors: PdfPalette,
   t: (key: TranslationKey) => string,
 ): number {
   const boxHeight = 204;
-  ctx.fillStyle = COLORS.surfaceAlt;
+  ctx.fillStyle = colors.surfaceAlt;
   ctx.fillRect(MARGIN_X, y, CONTENT_WIDTH, boxHeight);
-  ctx.strokeStyle = COLORS.divider;
+  ctx.strokeStyle = colors.divider;
   ctx.lineWidth = 2;
   ctx.strokeRect(MARGIN_X, y, CONTENT_WIDTH, boxHeight);
 
@@ -151,7 +183,7 @@ function drawSummaryBox(
   const colBal = PDF_PAGE_WIDTH - MARGIN_X - 24;
 
   ctx.font = '600 22px "Mukta", sans-serif';
-  ctx.fillStyle = COLORS.soft;
+  ctx.fillStyle = colors.soft;
   ctx.textAlign = 'left';
   ctx.fillText(t('modeLabel'), colMode, y + 38);
   ctx.textAlign = 'right';
@@ -183,7 +215,7 @@ function drawSummaryBox(
 
   let rowY = y + 84;
   for (const row of rows) {
-    ctx.strokeStyle = COLORS.divider;
+    ctx.strokeStyle = colors.divider;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(MARGIN_X + 16, rowY - 30);
@@ -192,21 +224,21 @@ function drawSummaryBox(
 
     ctx.font = `${row.isTotal ? '700' : '600'} 24px "Mukta", sans-serif`;
     ctx.textAlign = 'left';
-    ctx.fillStyle = COLORS.text;
+    ctx.fillStyle = colors.text;
     ctx.fillText(row.label, colMode, rowY);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = COLORS.inGreen;
+    ctx.fillStyle = colors.inGreen;
     ctx.fillText(formatPaise(row.inP), colIn, rowY);
-    ctx.fillStyle = COLORS.outRed;
+    ctx.fillStyle = colors.outRed;
     ctx.fillText(formatPaise(row.outP), colOut, rowY);
-    ctx.fillStyle = row.balP < 0 ? COLORS.outRed : COLORS.text;
+    ctx.fillStyle = row.balP < 0 ? colors.outRed : colors.text;
     const balText = formatPaise(row.balP);
     ctx.fillText(balText, colBal, rowY);
 
     if (row.isTotal) {
       const balWidth = ctx.measureText(balText).width;
-      drawDoubleUnderline(ctx, colBal, balWidth, rowY + 8, COLORS.ink);
+      drawDoubleUnderline(ctx, colBal, balWidth, rowY + 8, colors.ink);
     }
     rowY += 48;
   }
@@ -222,8 +254,9 @@ function renderReportPageCanvas(options: {
   range: DayRange;
   totals: MoneyTotals;
   language: Language;
+  colors: PdfPalette;
 }): HTMLCanvasElement {
-  const { pageEntries, pageIndex, pageCount, totalCount, range, totals, language } = options;
+  const { pageEntries, pageIndex, pageCount, totalCount, range, totals, language, colors } = options;
   const t = (key: TranslationKey) => translate(language, key);
 
   const canvas = document.createElement('canvas');
@@ -235,13 +268,13 @@ function renderReportPageCanvas(options: {
     throw new Error('Canvas 2D context unavailable.');
   }
 
-  ctx.fillStyle = COLORS.white;
+  ctx.fillStyle = colors.white;
   ctx.fillRect(0, 0, PDF_PAGE_WIDTH, PDF_PAGE_HEIGHT);
 
-  // Brass + Ink top accent bar
-  ctx.fillStyle = COLORS.ink;
+  // Monochrome top accent bar
+  ctx.fillStyle = colors.ink;
   ctx.fillRect(0, 0, PDF_PAGE_WIDTH, 18);
-  ctx.fillStyle = COLORS.brass;
+  ctx.fillStyle = colors.brass;
   ctx.fillRect(0, 18, PDF_PAGE_WIDTH, 5);
 
   const startLabel = formatDisplayDate(range.startKey, language);
@@ -253,23 +286,23 @@ function renderReportPageCanvas(options: {
 
   if (pageIndex === 0) {
     ctx.textAlign = 'left';
-    ctx.fillStyle = COLORS.ink;
+    ctx.fillStyle = colors.ink;
     ctx.font = '700 40px "Mukta", sans-serif';
     ctx.fillText(`${t('appName')} · ${t('report')}`, MARGIN_X, y + 32);
 
-    ctx.fillStyle = COLORS.soft;
+    ctx.fillStyle = colors.soft;
     ctx.font = '600 22px "Mukta", sans-serif';
     ctx.fillText(`${rangeLabel} · ${totalCount} ${countWord}`, MARGIN_X, y + 70);
 
-    y = drawSummaryBox(ctx, y + 100, totals, t) + 32;
+    y = drawSummaryBox(ctx, y + 100, totals, colors, t) + 32;
   } else {
     ctx.textAlign = 'left';
-    ctx.fillStyle = COLORS.ink;
+    ctx.fillStyle = colors.ink;
     ctx.font = '700 28px "Mukta", sans-serif';
     ctx.fillText(`${t('appName')} · ${t('report')}`, MARGIN_X, y + 26);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = COLORS.soft;
+    ctx.fillStyle = colors.soft;
     ctx.font = '600 22px "Mukta", sans-serif';
     ctx.fillText(rangeLabel, PDF_PAGE_WIDTH - MARGIN_X, y + 26);
 
@@ -277,9 +310,9 @@ function renderReportPageCanvas(options: {
   }
 
   // Table header
-  ctx.fillStyle = COLORS.ink;
+  ctx.fillStyle = colors.ink;
   ctx.fillRect(MARGIN_X, y, CONTENT_WIDTH, HEADER_BAR_HEIGHT);
-  ctx.fillStyle = COLORS.white;
+  ctx.fillStyle = colors.white;
   ctx.font = '600 20px "Mukta", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(t('csvColDate'), COL.date + 8, y + 34);
@@ -295,11 +328,11 @@ function renderReportPageCanvas(options: {
   for (let i = 0; i < pageEntries.length; i += 1) {
     const entry = pageEntries[i];
     if (i % 2 === 1) {
-      ctx.fillStyle = COLORS.surfaceAlt;
+      ctx.fillStyle = colors.surfaceAlt;
       ctx.fillRect(MARGIN_X, y, CONTENT_WIDTH, ROW_HEIGHT);
     }
 
-    ctx.strokeStyle = COLORS.divider;
+    ctx.strokeStyle = colors.divider;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(MARGIN_X, y + ROW_HEIGHT);
@@ -309,14 +342,14 @@ function renderReportPageCanvas(options: {
     const textY = y + 35;
     const isIn = entry.type === 'IN';
     ctx.font = '400 20px "Mukta", sans-serif';
-    ctx.fillStyle = COLORS.text;
+    ctx.fillStyle = colors.text;
     ctx.textAlign = 'left';
     ctx.fillText(entry.dayKey, COL.date + 8, textY);
     ctx.fillText(formatTimeHHMM(entry.occurredAt), COL.time, textY);
-    ctx.fillStyle = isIn ? COLORS.inGreen : COLORS.outRed;
+    ctx.fillStyle = isIn ? colors.inGreen : colors.outRed;
     ctx.font = '600 20px "Mukta", sans-serif';
     ctx.fillText(isIn ? t('in') : t('out'), COL.type, textY);
-    ctx.fillStyle = COLORS.text;
+    ctx.fillStyle = colors.text;
     ctx.font = '400 20px "Mukta", sans-serif';
     ctx.fillText(entry.mode === 'CASH' ? t('cash') : t('online'), COL.mode, textY);
 
@@ -331,7 +364,7 @@ function renderReportPageCanvas(options: {
 
     ctx.font = '700 20px "Mukta", sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillStyle = isIn ? COLORS.inGreen : COLORS.outRed;
+    ctx.fillStyle = isIn ? colors.inGreen : colors.outRed;
     const signedPaise = isIn ? entry.amountPaise : -entry.amountPaise;
     ctx.fillText(formatPaise(signedPaise, { showPlus: true }), COL.amountRight - 8, textY);
 
@@ -339,7 +372,7 @@ function renderReportPageCanvas(options: {
   }
 
   // Footer
-  ctx.fillStyle = COLORS.soft;
+  ctx.fillStyle = colors.soft;
   ctx.font = '400 18px "Mukta", sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(`${t('pageLabel')} ${pageIndex + 1} / ${pageCount}`, PDF_PAGE_WIDTH - MARGIN_X, FOOTER_Y);
@@ -358,6 +391,7 @@ export async function downloadReportPdf(
     }
 
     const { jsPDF } = await import('jspdf');
+    const colors = readPdfPalette();
     const totals = calculateTotals(entries);
     const pages = paginateReportEntries(entries);
     const pdf = new jsPDF({
@@ -382,6 +416,7 @@ export async function downloadReportPdf(
         range,
         totals,
         language,
+        colors,
       });
       const imgData = canvas.toDataURL('image/jpeg', 0.9);
       pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');

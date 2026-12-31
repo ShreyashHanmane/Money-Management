@@ -25,7 +25,12 @@
 .entry-note-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.entry-note-row .entry-input {
+  flex: 1 1 180px;
 }
 
 .entry-input {
@@ -43,6 +48,12 @@
 
 .entry-input::placeholder {
   color: var(--color-text-soft);
+}
+
+.entry-input:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
 }
 
 .entry-date-row {
@@ -91,7 +102,8 @@
   color: var(--color-brand);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -126,6 +138,8 @@
   border-radius: var(--radius-sm);
   font-size: var(--text-body);
   font-weight: var(--weight-bold);
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -176,6 +190,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
@@ -184,8 +199,14 @@
   color: var(--color-text);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.entry-done-btn:active {
+  background-color: var(--color-warning-pressed);
 }
 
 .entry-action-row {
@@ -207,13 +228,14 @@
   min-height: 52px;
   min-width: var(--tap-min);
   padding-inline: var(--space-3);
-  border: 1px solid var(--color-out);
+  border: 1px solid var(--color-brand);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
-  color: var(--color-out);
+  color: var(--color-brand);
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }

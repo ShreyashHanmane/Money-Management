@@ -30,7 +30,7 @@ export function SummaryCard({ all, today, labels }: SummaryCardProps) {
     <section className="summary-card" aria-label={labels.totalBalance}>
       <div className="summary-group">
         <div className="summary-main-row">
-          <span className="summary-label">{labels.totalBalance}</span>
+          <h2 className="summary-label">{labels.totalBalance}</h2>
           <BalanceText paise={all.total.balancePaise} emphasis />
         </div>
         <div className="summary-split-row">
@@ -47,7 +47,7 @@ export function SummaryCard({ all, today, labels }: SummaryCardProps) {
 
       <div className="summary-group">
         <div className="summary-main-row">
-          <span className="summary-label">{labels.todayBalance}</span>
+          <h2 className="summary-label">{labels.todayBalance}</h2>
           <BalanceText paise={today.total.balancePaise} emphasis />
         </div>
         <div className="summary-split-row">

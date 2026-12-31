@@ -103,13 +103,13 @@ export function ReportScreen({
     async () => {
       try {
         const list = await db.entries.toArray();
-        return { error: false, entries: list };
+        return { loading: false, error: false, entries: list };
       } catch {
-        return { error: true, entries: [] as EntryRecord[] };
+        return { loading: false, error: true, entries: [] as EntryRecord[] };
       }
     },
     [],
-    { error: false, entries: [] as EntryRecord[] },
+    { loading: true, error: false, entries: [] as EntryRecord[] },
   );
 
   const customRange = useMemo(
@@ -173,6 +173,9 @@ export function ReportScreen({
                 className="entry-input amount-num"
                 value={startInput}
                 onChange={(event) => setStartInput(event.target.value)}
+                onFocus={(event) => {
+                  event.currentTarget.scrollIntoView({ block: 'nearest' });
+                }}
               />
             </label>
             <label className="report-date-field">
@@ -182,6 +185,9 @@ export function ReportScreen({
                 className="entry-input amount-num"
                 value={endInput}
                 onChange={(event) => setEndInput(event.target.value)}
+                onFocus={(event) => {
+                  event.currentTarget.scrollIntoView({ block: 'nearest' });
+                }}
               />
             </label>
           </div>
@@ -201,7 +207,15 @@ export function ReportScreen({
           </p>
         )}
 
-        {!customInvalid && (
+        {!customInvalid && queryState.loading && (
+          <div className="empty-state">
+            <p className="empty-state-text" role="status" aria-live="polite">
+              {t('loading')}
+            </p>
+          </div>
+        )}
+
+        {!customInvalid && !queryState.loading && !queryState.error && (
           <>
             <p className="report-meta amount-num">
               <span>{rangeLabel}</span>
@@ -288,27 +302,30 @@ export function ReportScreen({
               </div>
             </section>
 
-            <div className="report-export-row">
-              <BigButton
-                variant="brand"
-                disabled={pdfBusy || report.entries.length === 0}
-                onClick={() => {
-                  void handleDownloadPdf();
-                }}
-              >
-                <Icon name="download" size={20} />
-                <span>{pdfBusy ? t('creatingPdf') : t('pdf')}</span>
-              </BigButton>
-              <BigButton
-                variant="brand"
-                disabled={pdfBusy || report.entries.length === 0}
-                onClick={handleDownloadCsv}
-              >
-                <Icon name="download" size={20} />
-                <span>{t('csv')}</span>
-              </BigButton>
+            <div className="report-export-group">
+              <div className="report-export-row">
+                <BigButton
+                  variant="brand"
+                  disabled={pdfBusy || report.entries.length === 0}
+                  busy={pdfBusy}
+                  onClick={() => {
+                    void handleDownloadPdf();
+                  }}
+                >
+                  <Icon name="download" size={20} />
+                  <span>{pdfBusy ? t('creatingPdf') : t('pdf')}</span>
+                </BigButton>
+                <BigButton
+                  variant="brand"
+                  disabled={pdfBusy || report.entries.length === 0}
+                  onClick={handleDownloadCsv}
+                >
+                  <Icon name="download" size={20} />
+                  <span>{t('csv')}</span>
+                </BigButton>
+              </div>
+              <p className="settings-note">{t('pdfNoteHint')}</p>
             </div>
-            <p className="settings-note">{t('pdfNoteHint')}</p>
 
             {exportError && (
               <p className="home-error" role="alert">

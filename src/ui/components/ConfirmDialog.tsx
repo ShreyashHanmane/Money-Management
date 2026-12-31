@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { useOverlayBack } from '../useOverlayBack';
 import { Icon } from './Icon';
+import type { IconName } from './iconPaths';
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -9,7 +10,9 @@ export interface ConfirmDialogProps {
   confirmLabel: string;
   cancelLabel: string;
   confirmVariant?: 'danger' | 'brand';
+  confirmIcon?: IconName;
   pending?: boolean;
+  pendingLabel?: string;
   skipBackPopRef?: { current: boolean };
   onConfirm: () => void;
   onCancel: () => void;
@@ -22,7 +25,9 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   confirmVariant = 'danger',
+  confirmIcon,
   pending = false,
+  pendingLabel,
   skipBackPopRef,
   onConfirm,
   onCancel,
@@ -56,6 +61,9 @@ export function ConfirmDialog({
   if (!open) {
     return null;
   }
+
+  const resolvedConfirmIcon =
+    confirmIcon ?? (confirmVariant === 'danger' ? 'delete' : undefined);
 
   return (
     <div
@@ -96,10 +104,11 @@ export function ConfirmDialog({
             type="button"
             className={`dialog-btn ${confirmVariant === 'danger' ? 'dialog-btn-danger' : 'dialog-btn-brand'}`}
             disabled={pending}
+            aria-busy={pending || undefined}
             onClick={onConfirm}
           >
-            {confirmVariant === 'danger' && <Icon name="delete" size={20} />}
-            <span>{confirmLabel}</span>
+            {resolvedConfirmIcon && <Icon name={resolvedConfirmIcon} size={20} />}
+            <span>{pending && pendingLabel ? pendingLabel : confirmLabel}</span>
           </button>
         </div>
       </div>

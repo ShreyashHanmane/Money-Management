@@ -14,7 +14,7 @@
   flex: 1;
   gap: var(--space-4);
   padding-inline: var(--space-4);
-  padding-block: var(--space-4) calc(96px + env(safe-area-inset-bottom));
+  padding-block: var(--space-4) calc(var(--space-6) * 3 + env(safe-area-inset-bottom));
 }
 
 .home-brand {
@@ -52,7 +52,8 @@
 }
 
 .summary-label {
-  font-size: var(--text-body);
+  margin: 0;
+  font-size: var(--text-section);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
@@ -117,6 +118,7 @@
   font-size: var(--text-body);
   font-weight: var(--weight-bold);
   text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -165,6 +167,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  margin-top: var(--space-2);
   flex: 1;
 }
 
@@ -178,10 +181,12 @@
 }
 
 .home-date-count {
-  font-size: var(--text-small);
+  margin: 0;
+  font-size: var(--text-section);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .home-day-totals {
@@ -274,6 +279,8 @@
   width: 180px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
 }
 
 .empty-state-text {
@@ -281,6 +288,7 @@
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
   color: var(--color-text-soft);
+  overflow-wrap: anywhere;
 }
 
 /* Fixed bottom action bar */
@@ -337,12 +345,18 @@
   border-bottom: 1px solid var(--color-divider);
 }
 
+.settings-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .settings-heading {
   margin: 0;
   font-size: var(--text-section);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .settings-lang-switch {
@@ -412,6 +426,7 @@
   display: block;
   width: 96px;
   height: 72px;
+  aspect-ratio: 4 / 3;
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -457,6 +472,7 @@
   font-size: var(--text-body);
   color: var(--color-text-soft);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .settings-meta strong {
@@ -469,6 +485,7 @@
   font-size: var(--text-small);
   color: var(--color-text-soft);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .sheet-field {
@@ -482,6 +499,7 @@
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .sheet-password-row {
@@ -496,6 +514,7 @@
 }
 
 .sheet-toggle-btn {
+  min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding-inline: var(--space-3);
   border: 1px solid var(--color-border);
@@ -504,8 +523,21 @@
   color: var(--color-text);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.sheet-toggle-btn:active {
+  background-color: var(--color-warning-pressed);
+}
+
+.sheet-toggle-btn:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-border);
+  cursor: not-allowed;
 }
 
 .sheet-warn {
@@ -514,13 +546,14 @@
   align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border-inline-start: 3px solid var(--color-brand);
   background-color: var(--color-warning-bg);
   color: var(--color-warning-text);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .sheet-status {
@@ -543,10 +576,12 @@
 }
 
 .restore-preview-card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  padding: var(--space-3) 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -580,7 +615,7 @@
 .restore-preview-total strong {
   font-size: var(--text-title);
   font-weight: var(--weight-bold);
-  padding-bottom: 2px;
+  padding-bottom: var(--space-1);
 }
 
 .hidden-file-input {
@@ -714,6 +749,12 @@
   padding-top: var(--space-3);
   font-weight: var(--weight-bold);
   color: var(--color-text);
+}
+
+.report-export-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .report-export-row {

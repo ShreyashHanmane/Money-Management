@@ -17,6 +17,7 @@ export function Logo({ size = 32, variant = 'badge', label }: LogoProps) {
       role={isDecorative ? undefined : 'img'}
       aria-label={isDecorative ? undefined : label}
       aria-hidden={isDecorative ? true : undefined}
+      className="logo-mark"
     >
       {variant === 'badge' && (
         <rect width="64" height="64" rx="14" fill="var(--color-brand)" />

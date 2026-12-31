@@ -19,7 +19,7 @@ export function Icon({ name, size = 24, className }: IconProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={className ? `icon ${className}` : 'icon'}
     >
       {ICON_PATHS[name]}
     </svg>

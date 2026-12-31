@@ -80,11 +80,13 @@ export function SettingsScreen({
   const [restorePassword, setRestorePassword] = useState('');
   const [showRestorePassword, setShowRestorePassword] = useState(false);
   const [restoreBusy, setRestoreBusy] = useState(false);
+  const [restoreStatusKey, setRestoreStatusKey] = useState<'unlockingBackup' | 'restoring'>('unlockingBackup');
   const [restoreError, setRestoreError] = useState<string | null>(null);
   const [prepared, setPrepared] = useState<PreparedRestore | null>(null);
   const [replaceConfirmOpen, setReplaceConfirmOpen] = useState(false);
   const [safetyConfirmOpen, setSafetyConfirmOpen] = useState(false);
   const [safetyBusy, setSafetyBusy] = useState(false);
+  const [installBusy, setInstallBusy] = useState(false);
   const [installSnapshot, setInstallSnapshot] = useState<InstallSnapshot>(
     () => getPwaInstallController()?.getSnapshot() ?? { mode: 'manual' },
   );
@@ -106,7 +108,7 @@ export function SettingsScreen({
       }
     },
     [],
-    null as number | null,
+    undefined as number | null | undefined,
   );
 
   const safetyCopyInfo = useLiveQuery(
@@ -221,6 +223,7 @@ export function SettingsScreen({
       return;
     }
 
+    setRestoreStatusKey('unlockingBackup');
     setRestoreBusy(true);
     let text: string;
     try {
@@ -252,6 +255,7 @@ export function SettingsScreen({
       return;
     }
 
+    setRestoreStatusKey('unlockingBackup');
     setRestoreBusy(true);
     setRestoreError(null);
 
@@ -274,6 +278,7 @@ export function SettingsScreen({
       return;
     }
 
+    setRestoreStatusKey('restoring');
     setRestoreBusy(true);
     setRestoreError(null);
 
@@ -295,6 +300,7 @@ export function SettingsScreen({
       return;
     }
 
+    setRestoreStatusKey('restoring');
     setRestoreBusy(true);
     setRestoreError(null);
 
@@ -340,7 +346,12 @@ export function SettingsScreen({
 
     const current = controller.getSnapshot();
     if (current.mode === 'prompt') {
+      if (installBusy) {
+        return;
+      }
+      setInstallBusy(true);
       const outcome = await controller.triggerInstall();
+      setInstallBusy(false);
       if (outcome === 'accepted') {
         showToast(t('installAccepted'));
       } else if (outcome === 'dismissed') {
@@ -355,9 +366,11 @@ export function SettingsScreen({
   }
 
   const lastBackupLabel =
-    lastBackupAt === null
-      ? t('never')
-      : `${formatDisplayDate(toDayKey(lastBackupAt), language)}, ${formatTimeHHMM(lastBackupAt)}`;
+    lastBackupAt === undefined
+      ? t('loading')
+      : lastBackupAt === null
+        ? t('never')
+        : `${formatDisplayDate(toDayKey(lastBackupAt), language)}, ${formatTimeHHMM(lastBackupAt)}`;
 
   const previewRangeLabel = (() => {
     const range = prepared?.preview.dateRange;
@@ -437,7 +450,7 @@ export function SettingsScreen({
             }}
           />
           <BigButton
-            variant="in"
+            variant="brand"
             onClick={() => {
               fileInputRef.current?.click();
             }}
@@ -448,13 +461,16 @@ export function SettingsScreen({
 
           {safetyCopyInfo && (
             <BigButton
-              variant="out"
+              variant="brand"
               disabled={safetyBusy}
+              busy={safetyBusy}
               onClick={() => setSafetyConfirmOpen(true)}
             >
               <Icon name="restore" size={20} />
               <span>
-                {t('safetyCopy')} ({safetyCopyInfo.entryCount})
+                {safetyBusy
+                  ? t('restoring')
+                  : `${t('safetyCopy')} (${safetyCopyInfo.entryCount})`}
               </span>
             </BigButton>
           )}
@@ -463,7 +479,7 @@ export function SettingsScreen({
 
         <section className="settings-section" aria-labelledby="settings-install-heading">
           <h2 id="settings-install-heading" className="settings-heading">
-            {t('installApp')}
+            {t('installSectionTitle')}
           </h2>
 
           {installSnapshot.mode === 'installed' ? (
@@ -475,6 +491,8 @@ export function SettingsScreen({
             <>
               <BigButton
                 variant="brand"
+                disabled={installBusy}
+                busy={installBusy}
                 onClick={() => {
                   void handleInstallApp();
                 }}
@@ -511,10 +529,20 @@ export function SettingsScreen({
               id="backup-password"
               type={showBackupPassword ? 'text' : 'password'}
               autoComplete="new-password"
+              enterKeyHint="done"
               className="entry-input"
               value={backupPassword}
               disabled={backupBusy}
               onChange={(event) => setBackupPassword(event.target.value)}
+              onFocus={(event) => {
+                event.currentTarget.scrollIntoView({ block: 'nearest' });
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  event.currentTarget.blur();
+                }
+              }}
             />
             <button
               type="button"
@@ -556,6 +584,7 @@ export function SettingsScreen({
             <BigButton
               variant="brand"
               disabled={backupBusy}
+              busy={backupBusy}
               onClick={() => {
                 void handleBackup('share');
               }}
@@ -565,8 +594,9 @@ export function SettingsScreen({
             </BigButton>
           )}
           <BigButton
-            variant={canShare ? 'in' : 'brand'}
+            variant="brand"
             disabled={backupBusy}
+            busy={backupBusy}
             onClick={() => {
               void handleBackup('download');
             }}
@@ -586,7 +616,7 @@ export function SettingsScreen({
       >
         {restoreBusy && (
           <p className="sheet-status" role="status" aria-live="polite">
-            {t('unlockingBackup')}
+            {t(restoreStatusKey)}
           </p>
         )}
 
@@ -600,10 +630,20 @@ export function SettingsScreen({
                 id="restore-password"
                 type={showRestorePassword ? 'text' : 'password'}
                 autoComplete="current-password"
+                enterKeyHint="go"
                 className="entry-input"
                 value={restorePassword}
                 disabled={restoreBusy}
                 onChange={(event) => setRestorePassword(event.target.value)}
+                onFocus={(event) => {
+                  event.currentTarget.scrollIntoView({ block: 'nearest' });
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !restoreBusy && restorePassword.length > 0) {
+                    event.preventDefault();
+                    void handleUnlockRestore();
+                  }
+                }}
               />
               <button
                 type="button"
@@ -617,6 +657,7 @@ export function SettingsScreen({
             <BigButton
               variant="brand"
               disabled={restoreBusy || restorePassword.length === 0}
+              busy={restoreBusy}
               onClick={() => {
                 void handleUnlockRestore();
               }}
@@ -671,6 +712,7 @@ export function SettingsScreen({
               <BigButton
                 variant="brand"
                 disabled={restoreBusy}
+                busy={restoreBusy}
                 onClick={() => {
                   void handleMerge();
                 }}
@@ -679,11 +721,12 @@ export function SettingsScreen({
                 <span>{t('merge')}</span>
               </BigButton>
               <BigButton
-                variant="out"
+                variant="brand"
                 disabled={restoreBusy}
+                busy={restoreBusy}
                 onClick={() => setReplaceConfirmOpen(true)}
               >
-                <Icon name="delete" size={20} />
+                <Icon name="warning" size={20} />
                 <span>{t('replaceAll')}</span>
               </BigButton>
             </div>
@@ -698,7 +741,9 @@ export function SettingsScreen({
         confirmLabel={t('replaceAll')}
         cancelLabel={t('cancel')}
         confirmVariant="danger"
+        confirmIcon="warning"
         pending={restoreBusy}
+        pendingLabel={t('restoring')}
         onCancel={() => setReplaceConfirmOpen(false)}
         onConfirm={() => {
           void handleConfirmReplace();
@@ -716,7 +761,9 @@ export function SettingsScreen({
         confirmLabel={t('safetyCopy')}
         cancelLabel={t('cancel')}
         confirmVariant="danger"
+        confirmIcon="restore"
         pending={safetyBusy}
+        pendingLabel={t('restoring')}
         onCancel={() => setSafetyConfirmOpen(false)}
         onConfirm={() => {
           void handleConfirmRestoreSafety();

@@ -101,7 +101,7 @@ export function Keypad({
         C
       </button>
       <button type="button" className="keypad-key keypad-key-op" aria-label={labels.backspace} onClick={onBackspace}>
-        <Icon name="backspace" size={24} />
+        <Icon name="backspace" size={24} className="icon-directional" />
       </button>
       <button type="button" className="keypad-key keypad-key-op" aria-label={labels.percent} onClick={onPercent}>
         %

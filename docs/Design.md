@@ -23,15 +23,18 @@ All screens and components use CSS variables from `src/ui/styles/tokens.css`, no
 | `--color-brand-accent` | `#E4E4E7` | silver-white logo & update accent | 13.96:1 on brand |
 | `--color-focus` | `#18181B` | focus ring on light surfaces | 16.12:1 on bg |
 | `--color-focus-on-brand` | `#FFFFFF` | focus ring on charcoal surfaces | 17.72:1 on brand |
-| `--color-in` / `--color-success` | `#18181B` | IN button (charcoal), In totals | 17.72:1 with white · 16.12:1 on bg |
-| `--color-in-pressed` | `#09090B` | pressed IN button | 19.90:1 with white |
-| `--color-out` / `--color-error` | `#52525B` / `#27272A` | OUT button (graphite), Out totals, errors | 7.73:1 with white · 7.03:1 on bg |
-| `--color-out-pressed` | `#3F3F46` | pressed OUT button | 10.44:1 with white |
+| `--color-in` / `--color-success` | `#0F7652` | IN button/screen (emerald), In totals | 5.62:1 with white · 5.12:1 on bg |
+| `--color-in-pressed` | `#0B5C40` | pressed IN button | 8.02:1 with white |
+| `--color-out` | `#B91C1C` | OUT button/screen (crimson), Out totals | 6.47:1 with white · 5.89:1 on bg |
+| `--color-out-pressed` | `#991B1B` | pressed OUT button | 8.31:1 with white |
+| `--color-error` | `#27272A` | neutral error text | 14.89:1 on white |
 | `--color-warning-bg` | `#E4E4E7` | silver reminder strip with dark accent bar | 15.68:1 with `--color-warning-text` |
 | `--color-warning-pressed` | `#D4D4D8` | pressed reminder strip | — |
 | `--color-warning-text` | `#09090B` | text on warning strip | 15.68:1 on warning bg |
 | `--color-disabled-bg` | `#E4E4E7` | disabled button surface | base |
 | `--color-disabled-text` | `#52525B` | disabled button label | 6.09:1 on disabled bg |
+| `--color-topbar-pressed` | `rgba(255, 255, 255, 0.16)` | pressed icon buttons on charcoal top bar | overlay |
+| `--color-backdrop` | `rgba(9, 9, 11, 0.52)` | dialog and bottom-sheet scrim | overlay |
 
 Colour is never the only sign. IN and OUT are also written (`IN`/`OUT`, `जमा`/`खर्च`), amounts show `+` or `−`, and warnings/errors include clear words and an icon.
 
@@ -54,8 +57,8 @@ Font: **Mukta** (400, 600, 700), stored locally inside the app, then `sans-serif
   - Inside components and list rows: 12–16 px.
   - Between separate sections: 24–32 px.
   - Screen side padding: 16 px (`padding-inline: var(--space-4)`).
-- **Radius and shadow tokens:** `--radius-sm: 8px` (buttons, keys, inputs), `--radius-md: 12px` (cards, sheets, dialogs), `--shadow-none: none`, `--shadow-card: 0 1px 3px rgba(23, 28, 43, 0.08)`, `--shadow-sheet: 0 -4px 16px rgba(23, 28, 43, 0.14)`.
-- **Cards vs flat sections:** Avoid unnecessary or nested rounded cards. Use cards only for distinct grouped items (`SummaryCard`, `AmountBox`, restore preview, dialogs, bottom sheets). Entry lists, Settings rows, and Help steps use flat sections with thin `--color-divider` lines and whitespace.
+- **Radius and shadow tokens:** `--radius-sm: 8px` (buttons, keys, inputs, toast), `--radius-md: 12px` (cards, sheets, dialogs, update banner), `--shadow-none: none`, `--shadow-card: 0 1px 2px rgba(9, 9, 11, 0.06)`, `--shadow-sheet: 0 -4px 16px rgba(9, 9, 11, 0.14)` (bottom-anchored sheets/toasts), `--shadow-overlay: 0 6px 20px rgba(9, 9, 11, 0.16)` (centered dialogs and top update banner).
+- **Cards vs flat sections:** Avoid unnecessary or nested rounded cards. Use cards only for distinct grouped items (`SummaryCard`, `AmountBox`, report summary table, dialogs, bottom sheets). Entry lists, restore preview inside the sheet, Settings sections, callout strips, and Help steps use flat sections with thin `--color-divider` lines and whitespace.
 - **Text alignment (RTL-ready):** Use logical CSS properties (`text-align: start/end`, `margin-inline`, `padding-inline`, `inset-inline`), never hard-coded `left`/`right`.
   - Leading edge (`start`): top bar title, headings, form labels, row text, help steps.
   - Trailing edge (`end`): amounts in rows, totals, calculator display (`tabular-nums`).
@@ -122,8 +125,8 @@ Shared components: `TopBar`, `SummaryCard`, `EntryRow`, `BigButton`, `ModeSwitch
 - **Icons (`Icon.tsx`):** One original SVG line-icon set (no extra icon library). `24×24` viewBox, `2 px` stroke, rounded caps and joins, `fill="none"` (filled variant only when needed for selected state). Default `24 px`, inline `20 px`. Decorative icons use `aria-hidden="true"`; icon-only buttons carry localized `aria-label` and `48×48 px` tap area.
 - **Logo and illustrations (`Logo.tsx`, `public/`):** Original SVGs with explicit `width`/`height` so layout never jumps, never stretched (`object-fit: contain`).
   - Logo mark: `1:1` (`32×32 px` in `TopBar`).
-  - `EmptyState` illustration: `4:3` (max `180 px` wide).
-  - Help step illustrations: `4:3` (max `160 px` wide).
+  - `EmptyState` illustration: `4:3` (rendered `180×135 px`, `max-width: 100%`).
+  - Help step illustrations: `4:3` (rendered `96×72 px`).
 - **Keyboard-aware layouts:** Use `100dvh` (with `100vh` fallback). Apply safe-area insets once. Scroll focused fields into view so `Save` / confirm actions stay reachable above the phone keyboard (never hidden behind a fixed footer). Keep logical focus order, `Escape` to close sheets/dialogs, appropriate `type`/`inputmode` attributes (`inputmode="none"` where the custom keypad owns input). Check note entry, date inputs, and backup password fields on small screens.
 - **Interaction feedback:** Every control shows immediate `:active` (pressed), `:focus-visible` (visible `2 px` outline with `2 px` offset), selected, and `disabled` states. Show real pending states during IndexedDB writes, backup lock/unlock (PBKDF2 600,000 rounds), restore, CSV, and PDF export, and block double taps while pending. Show success toasts only after real completion; never clear user input on failure. Use `120–200 ms` transitions and respect `@media (prefers-reduced-motion: reduce)`. Announce errors with `role="alert"` and status/toasts with `role="status"` / `aria-live="polite"`.
 - **Realistic fixtures and demo data:** Any preview or test fixture data stays separate from user IndexedDB data. Use realistic Marathi and English notes (`दूध विक्री`, `चहा`, `Milk sale`, `Tea`), Indian amounts (`₹500`, `₹1,250.50`, `₹1,23,456.50`), and dates. Test edge cases: 200-char notes, empty notes, negative balances, and `₹99,99,99,999.99`. Always use real `EmptyState`, loading, and error states instead of fake records.
@@ -136,7 +139,7 @@ Shared components: `TopBar`, `SummaryCard`, `EntryRow`, `BigButton`, `ModeSwitch
 | todayBalance | Today's balance | आजची शिल्लक |
 | cash | Cash | रोख |
 | online | Online | ऑनलाइन |
-| viewReport | View Report | अहवाल पहा |
+| viewReport | View report | अहवाल पहा |
 | entries | entries | नोंदी |
 | in | IN | जमा |
 | out | OUT | खर्च |
@@ -162,22 +165,23 @@ Shared components: `TopBar`, `SummaryCard`, `EntryRow`, `BigButton`, `ModeSwitch
 | settings | Settings | सेटिंग्ज |
 | language | Language | भाषा |
 | help | Help | मदत |
-| backupNow | Backup Now | आत्ता बॅकअप घ्या |
+| backupNow | Backup now | आत्ता बॅकअप घ्या |
 | share | Share | शेअर करा |
 | download | Download | डाउनलोड करा |
 | lastBackup | Last backup | शेवटचा बॅकअप |
 | never | Never | अजून नाही |
-| backupReminder | Your backup is more than 7 days old | शेवटच्या बॅकअपला ७ दिवसांपेक्षा जास्त झाले आहेत |
+| backupReminder | Backup is over 7 days old | बॅकअपला 7 दिवसांपेक्षा जास्त झाले |
 | password | Password (optional) | पासवर्ड (ऐच्छिक) |
 | passwordWarn | A forgotten password cannot be recovered | पासवर्ड विसरल्यास तो परत मिळवता येत नाही |
 | restore | Restore | बॅकअप परत आणा |
 | merge | Merge (skip duplicates) | एकत्र करा (दुबार नोंदी वगळा) |
 | replaceAll | Replace all | सर्व बदला |
 | safetyCopy | Restore safety copy | सुरक्षा प्रत परत आणा |
-| badFile | This is not a valid backup file | ही योग्य बॅकअप फाइल नाही |
+| badFile | Invalid backup file | बॅकअप फाइल योग्य नाही |
 | updateApp | Please update the app | कृपया अ‍ॅप अपडेट करा |
+| installSectionTitle | Phone app | फोन अ‍ॅप |
 | installApp | Install app | अ‍ॅप इन्स्टॉल करा |
-| appInstalled | App is installed on this device | हे अ‍ॅप या फोनवर इन्स्टॉल आहे |
+| appInstalled | Installed on this device | या फोनवर इन्स्टॉल आहे |
 | installIosHint | On iPhone: tap Share, then Add to Home Screen | iPhone वर: शेअर दाबा, नंतर Add to Home Screen निवडा |
 | installMenuHint | Open browser menu and tap Install app | ब्राउझर मेनू उघडा आणि Install app निवडा |
 | localStorageNote | Data stays on this phone. Use Backup to move to another device. | डेटा याच फोनवर राहतो. दुसऱ्या फोनवर नेण्यासाठी बॅकअप घ्या. |

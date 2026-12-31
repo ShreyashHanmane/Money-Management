@@ -348,6 +348,7 @@ export function EntryScreen({
               ref={noteInputRef}
               id="entry-note"
               type="text"
+              enterKeyHint="done"
               className="entry-input"
               maxLength={MAX_NOTE_LENGTH}
               value={note}
@@ -405,6 +406,15 @@ export function EntryScreen({
                 className="entry-input amount-num"
                 value={dateInput}
                 onChange={(event) => applyDateChange(event.target.value)}
+                onFocus={(event) => {
+                  event.currentTarget.scrollIntoView({ block: 'nearest' });
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === 'Escape') {
+                    event.preventDefault();
+                    closeActiveInput();
+                  }
+                }}
               />
               {dateError && (
                 <p className="entry-error" role="alert">
@@ -433,12 +443,13 @@ export function EntryScreen({
             type="button"
             className={`entry-save-btn ${type === 'IN' ? 'entry-save-btn-in' : 'entry-save-btn-out'}`}
             disabled={saveDisabled}
+            aria-busy={saving || undefined}
             onClick={() => {
               void handleSave();
             }}
           >
             <Icon name="check" size={20} />
-            <span>{t('save')}</span>
+            <span>{saving ? t('saving') : t('save')}</span>
           </button>
 
           {initialEntry && onDelete && (
@@ -446,13 +457,14 @@ export function EntryScreen({
               type="button"
               className="entry-delete-btn"
               disabled={saving || deleting}
+              aria-busy={deleting || undefined}
               onClick={() => {
                 skipBackPopRef.current = false;
                 setConfirmOpen(true);
               }}
             >
               <Icon name="delete" size={20} />
-              <span>{t('delete')}</span>
+              <span>{deleting ? t('deleting') : t('delete')}</span>
             </button>
           )}
         </div>
@@ -506,6 +518,7 @@ export function EntryScreen({
         cancelLabel={t('cancel')}
         confirmVariant="danger"
         pending={deleting}
+        pendingLabel={t('deleting')}
         skipBackPopRef={skipBackPopRef}
         onCancel={() => {
           skipBackPopRef.current = false;

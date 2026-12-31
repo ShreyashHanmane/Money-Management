@@ -54,7 +54,7 @@ export function HelpIllustration({ name }: { name: HelpIllustrationName }) {
           <rect x="40" y="12" width="40" height="66" rx="7" fill="var(--color-surface)" stroke="var(--color-brand)" strokeWidth="2.5" />
           <rect x="48" y="24" width="24" height="24" rx="5" fill="var(--color-brand)" />
           <circle cx="60" cy="36" r="6" fill="var(--color-brand-accent)" />
-          <path d="M60 54v12M54 61l6 6 6-6" stroke="var(--color-in)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M60 54v12M54 61l6 6 6-6" stroke="var(--color-brand)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
     </svg>

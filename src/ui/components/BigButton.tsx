@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 export interface BigButtonProps {
   variant?: 'brand' | 'in' | 'out';
   disabled?: boolean;
+  busy?: boolean;
   fullWidth?: boolean;
   onClick?: () => void;
   children: ReactNode;
@@ -12,6 +13,7 @@ export interface BigButtonProps {
 export function BigButton({
   variant = 'brand',
   disabled = false,
+  busy = false,
   fullWidth = true,
   onClick,
   children,
@@ -27,7 +29,13 @@ export function BigButton({
     .join(' ');
 
   return (
-    <button type="button" className={classes} disabled={disabled} onClick={onClick}>
+    <button
+      type="button"
+      className={classes}
+      disabled={disabled}
+      aria-busy={busy || undefined}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

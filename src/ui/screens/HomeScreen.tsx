@@ -47,13 +47,13 @@ export function HomeScreen({
           typeof settingsRow?.lastBackupAt === 'number'
             ? settingsRow.lastBackupAt
             : null;
-        return { error: false, entries: list, lastBackupAt };
+        return { loading: false, error: false, entries: list, lastBackupAt };
       } catch {
-        return { error: true, entries: [] as EntryRecord[], lastBackupAt: null };
+        return { loading: false, error: true, entries: [] as EntryRecord[], lastBackupAt: null };
       }
     },
     [],
-    { error: false, entries: [] as EntryRecord[], lastBackupAt: null as number | null },
+    { loading: true, error: false, entries: [] as EntryRecord[], lastBackupAt: null as number | null },
   );
 
   const now = Date.now();
@@ -109,63 +109,71 @@ export function HomeScreen({
       )}
 
       <main className="home-body">
-        {queryState.error && (
+        {queryState.loading ? (
+          <div className="empty-state">
+            <p className="empty-state-text" role="status" aria-live="polite">
+              {t('loading')}
+            </p>
+          </div>
+        ) : queryState.error ? (
           <p className="home-error" role="alert">
             <Icon name="warning" size={20} />
             <span>{t('readError')}</span>
           </p>
-        )}
-
-        <SummaryCard
-          all={summary.all}
-          today={summary.today}
-          labels={{
-            totalBalance: t('totalBalance'),
-            todayBalance: t('todayBalance'),
-            cash: t('cash'),
-            online: t('online'),
-          }}
-        />
-
-        <BigButton variant="brand" onClick={onOpenReport}>
-          <Icon name="report" size={20} />
-          <span>{t('viewReport')}</span>
-        </BigButton>
-
-        <section className="home-list-section" aria-label={t('entries')}>
-          <div className="home-list-header">
-            <span className="home-date-count amount-num">{dateHeader}</span>
-            <span className="home-day-totals amount-num">
-              <span className="amount-out">
-                {t('outLabel')} {formatPaise(summary.today.total.outPaise)}
-              </span>
-              <span className="amount-in">
-                {t('inLabel')} {formatPaise(summary.today.total.inPaise)}
-              </span>
-            </span>
-          </div>
-
-          {summary.todayEntries.length === 0 ? (
-            <EmptyState
-              message={summary.hasAnyEntries ? t('noEntriesToday') : t('addFirst')}
-              showIllustration={!summary.hasAnyEntries}
+        ) : (
+          <>
+            <SummaryCard
+              all={summary.all}
+              today={summary.today}
+              labels={{
+                totalBalance: t('totalBalance'),
+                todayBalance: t('todayBalance'),
+                cash: t('cash'),
+                online: t('online'),
+              }}
             />
-          ) : (
-            <div className="entry-list">
-              {summary.todayEntries.map((entry) => (
-                <EntryRow
-                  key={entry.id}
-                  entry={entry}
-                  cashLabel={t('cash')}
-                  onlineLabel={t('online')}
-                  inLabel={t('in')}
-                  outLabel={t('out')}
-                  onClick={onSelectEntry}
+
+            <BigButton variant="brand" onClick={onOpenReport}>
+              <Icon name="report" size={20} />
+              <span>{t('viewReport')}</span>
+            </BigButton>
+
+            <section className="home-list-section" aria-label={t('entries')}>
+              <div className="home-list-header">
+                <h2 className="home-date-count amount-num">{dateHeader}</h2>
+                <span className="home-day-totals amount-num">
+                  <span className="amount-out">
+                    {t('outLabel')} {formatPaise(summary.today.total.outPaise)}
+                  </span>
+                  <span className="amount-in">
+                    {t('inLabel')} {formatPaise(summary.today.total.inPaise)}
+                  </span>
+                </span>
+              </div>
+
+              {summary.todayEntries.length === 0 ? (
+                <EmptyState
+                  message={summary.hasAnyEntries ? t('noEntriesToday') : t('addFirst')}
+                  showIllustration={!summary.hasAnyEntries}
                 />
-              ))}
-            </div>
-          )}
-        </section>
+              ) : (
+                <div className="entry-list">
+                  {summary.todayEntries.map((entry) => (
+                    <EntryRow
+                      key={entry.id}
+                      entry={entry}
+                      cashLabel={t('cash')}
+                      onlineLabel={t('online')}
+                      inLabel={t('in')}
+                      outLabel={t('out')}
+                      onClick={onSelectEntry}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
       </main>
 
       <div className="home-bottom-bar">
