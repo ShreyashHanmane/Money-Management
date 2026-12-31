@@ -28,14 +28,14 @@ const COL = {
 } as const;
 
 const COLORS = {
-  ink: '#1F2A5C',
-  brass: '#E3A62F',
-  inGreen: '#17703A',
-  outRed: '#B3261E',
-  text: '#171C2B',
-  soft: '#525B70',
-  divider: '#D8DEEB',
-  surfaceAlt: '#F4F6FB',
+  ink: '#18181B',
+  brass: '#D4D4D8',
+  inGreen: '#09090B',
+  outRed: '#52525B',
+  text: '#09090B',
+  soft: '#52525B',
+  divider: '#E4E4E7',
+  surfaceAlt: '#F4F4F5',
   white: '#FFFFFF',
 } as const;
 

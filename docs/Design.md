@@ -7,31 +7,31 @@ An account book written in blue ink, with a brass coin. Clean, big and easy to r
 **Pictures:** our own simple SVG drawings. Empty state: an open notebook, a pen and coins. Icons: our own simple line icons.
 
 ## 2. Colours and semantic tokens
-All screens and components use CSS variables from `src/ui/styles/tokens.css`, not hard-coded colours. Version 1 is **light theme only** (no dark mode in PRD), with flat ink-on-paper surfaces and no decorative gradients.
+All screens and components use CSS variables from `src/ui/styles/tokens.css`, not hard-coded colours. Version 1 is **light theme only** (no dark mode in PRD), using clean **monochrome grey / black / white** shades with flat paper surfaces and no decorative gradients.
 
 | Token | Value | Role | Contrast check (WCAG 2.1) |
 |---|---|---|---|
-| `--color-bg` | `#F4F6FB` | page background | base |
-| `--color-surface` | `#FFFFFF` | cards, inputs, sheets | base |
-| `--color-surface-pressed` | `#ECEFF6` | pressed flat rows/keys | 14.74:1 with `--color-text` |
-| `--color-text` | `#171C2B` | primary text | 15.70:1 on bg · 16.97:1 on surface |
-| `--color-text-soft` | `#525B70` | time, helper text, labels | 6.29:1 on bg · 6.80:1 on surface |
-| `--color-divider` | `#D8DEEB` | subtle decorative row lines | decorative only |
-| `--color-border` | `#757E94` | input/button interactive borders | 3.76:1 on bg · 4.06:1 on surface |
-| `--color-brand` | `#1F2A5C` | Ink — top bar, main buttons | 13.60:1 with white · 12.58:1 on bg |
-| `--color-brand-pressed` | `#161E43` | pressed main buttons | 16.14:1 with white |
-| `--color-brand-accent` | `#E3A62F` | Brass — logo coin on Ink | 6.32:1 on Ink |
-| `--color-focus` | `#1F2A5C` | focus ring on light surfaces | 12.58:1 on bg |
-| `--color-focus-on-brand` | `#E3A62F` | focus ring on Ink surfaces | 6.32:1 on Ink |
-| `--color-in` / `--color-success` | `#17703A` | IN button, In totals, success | 6.15:1 with white · 5.69:1 on bg |
-| `--color-in-pressed` | `#11572D` | pressed IN button | 8.66:1 with white |
-| `--color-out` / `--color-error` | `#B3261E` | OUT button, Out totals, errors | 6.54:1 with white · 6.05:1 on bg |
-| `--color-out-pressed` | `#8F1E18` | pressed OUT button | 8.87:1 with white |
-| `--color-warning-bg` | `#E3A62F` | Brass reminder strip | 7.89:1 with `--color-warning-text` |
-| `--color-warning-pressed` | `#CC9323` | pressed reminder strip | 6.28:1 with `--color-warning-text` |
-| `--color-warning-text` | `#171C2B` | text on warning strip (never white) | 7.89:1 on warning bg |
-| `--color-disabled-bg` | `#E2E6EF` | disabled button surface | base |
-| `--color-disabled-text` | `#525B70` | disabled button label | 5.44:1 on disabled bg |
+| `--color-bg` | `#F4F4F5` | soft grey page background | base |
+| `--color-surface` | `#FFFFFF` | crisp white cards, inputs, sheets | base |
+| `--color-surface-pressed` | `#E4E4E7` | pressed rows and keypad operators | 15.68:1 with `--color-text` |
+| `--color-text` | `#09090B` | primary near-black text | 18.10:1 on bg · 19.90:1 on surface |
+| `--color-text-soft` | `#52525B` | time, helper text, labels | 7.03:1 on bg · 7.73:1 on surface |
+| `--color-divider` | `#E4E4E7` | subtle hairline row/card lines | decorative only |
+| `--color-border` | `#71717A` | input/button interactive borders | 4.40:1 on bg · 4.83:1 on surface |
+| `--color-brand` | `#18181B` | charcoal — top bar, main buttons | 17.72:1 with white |
+| `--color-brand-pressed` | `#09090B` | pressed main buttons | 19.90:1 with white |
+| `--color-brand-accent` | `#E4E4E7` | silver-white logo & update accent | 13.96:1 on brand |
+| `--color-focus` | `#18181B` | focus ring on light surfaces | 16.12:1 on bg |
+| `--color-focus-on-brand` | `#FFFFFF` | focus ring on charcoal surfaces | 17.72:1 on brand |
+| `--color-in` / `--color-success` | `#18181B` | IN button (charcoal), In totals | 17.72:1 with white · 16.12:1 on bg |
+| `--color-in-pressed` | `#09090B` | pressed IN button | 19.90:1 with white |
+| `--color-out` / `--color-error` | `#52525B` / `#27272A` | OUT button (graphite), Out totals, errors | 7.73:1 with white · 7.03:1 on bg |
+| `--color-out-pressed` | `#3F3F46` | pressed OUT button | 10.44:1 with white |
+| `--color-warning-bg` | `#E4E4E7` | silver reminder strip with dark accent bar | 15.68:1 with `--color-warning-text` |
+| `--color-warning-pressed` | `#D4D4D8` | pressed reminder strip | — |
+| `--color-warning-text` | `#09090B` | text on warning strip | 15.68:1 on warning bg |
+| `--color-disabled-bg` | `#E4E4E7` | disabled button surface | base |
+| `--color-disabled-text` | `#52525B` | disabled button label | 6.09:1 on disabled bg |
 
 Colour is never the only sign. IN and OUT are also written (`IN`/`OUT`, `जमा`/`खर्च`), amounts show `+` or `−`, and warnings/errors include clear words and an icon.
 
